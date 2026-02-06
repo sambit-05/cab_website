@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { User, Mail, Lock, Phone, ArrowRight } from "lucide-react";
+import { User, Mail, Lock, Phone, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const RegisterPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <div className="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 bg-white">
       <motion.div
@@ -66,7 +68,7 @@ const RegisterPage = () => {
               <input
                 type="email"
                 placeholder="john@example.com"
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-4 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-4 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all text-black"
               />
             </div>
           </div>
@@ -83,7 +85,7 @@ const RegisterPage = () => {
               <input
                 type="tel"
                 placeholder="+1 (555) 000-0000"
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-4 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-4 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all text-black"
               />
             </div>
           </div>
@@ -98,10 +100,17 @@ const RegisterPage = () => {
                 size={18}
               />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
-                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-4 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-12 text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-yellow-400 outline-none transition-all text-black"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black transition-colors"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
           </div>
 
